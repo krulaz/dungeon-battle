@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Битка в подземието</title>
+<style>
+  body { background:#1b1b2f; color:#eee; font-family:Arial,sans-serif;
+         max-width:640px; margin:30px auto; padding:0 16px; text-align:center; }
+  h1 { color:#f5c542; }
+  .arena { display:flex; justify-content:space-around; margin:24px 0; }
+  .card { background:#2a2a45; border-radius:12px; padding:16px; width:44%; }
+  .avatar { font-size:64px; }
+  .bar { background:#444; border-radius:8px; height:16px; overflow:hidden; margin:8px 0; }
+  .fill { height:100%; }
+  .hp { background:#e74c3c; }
+  .small { font-size:14px; color:#bbb; }
+  button { background:#f5c542; border:none; border-radius:8px; padding:12px 16px;
+           font-size:16px; cursor:pointer; margin:4px; }
+  button:hover { background:#ffd966; }
+  button.secondary { background:#555; color:#fff; }
+  input[type=text] { padding:10px; font-size:16px; border-radius:8px; border:none; }
+  .log { background:#12121f; border-radius:8px; padding:12px; margin-top:20px; text-align:left; }
+  .log p { margin:6px 0; }
+  .end { font-size:28px; margin:20px 0; }
+</style>
+</head>
+<body>
+<h1>⚔️ Битка в подземието</h1>
+
+{% if not game %}
+  <p>Как се казва героят ти?</p>
+  <form method="post" action="/start">
+    <input type="text" name="name" placeholder="Име" autofocus>
+    <button type="submit">Започни</button>
+  </form>
+
+{% else %}
+  <p class="small">Ниво {{ game.level + 1 if game.state == 'playing' else game.level }} от 4</p>
+
+  <div class="arena">
+    <div class="card">
+      <div class="avatar">{{ game.hero.emoji }}</div>
+      <strong>{{ game.hero.name }}</strong>
+      <div class="bar"><div class="fill hp" style="width:{{ game.hero.hp_percent }}%"></div></div>
+      <div class="small">❤️ {{ game.hero.hp }}/{{ game.hero.max_hp }}</div>
+      <div class="small">🔷 Мана: {{ game.hero.mana }} &nbsp; 🧪 Отвари: {{ game.hero.potions }}</div>
+    </div>
+    <div class="card">
+      <div class="avatar">{{ game.monster.emoji }}</div>
+      <strong>{{ game.monster.name }}</strong>
+      <div class="bar"><div class="fill hp" style="width:{{ game.monster.hp_percent }}%"></div></div>
+      <div class="small">❤️ {{ game.monster.hp }}/{{ game.monster.max_hp }}</div>
+    </div>
+  </div>
+
+  {% if game.state == 'playing' %}
+    <form method="post" action="/action">
+      <button name="action" value="attack">🗡️ Удар</button>
+      <button name="action" value="fireball">🔥 Огнена топка (15 мана)</button>
+      <button name="action" value="potion">🧪 Отвара (+40 HP)</button>
+    </form>
+  {% elif game.state == 'won' %}
+    <div class="end">🏆 Победа! Спаси подземието!</div>
+  {% else %}
+    <div class="end">💀 Падна в битка...</div>
+  {% endif %}
+
+  {% if game.state != 'playing' %}
+    <form method="post" action="/restart"><button class="secondary">Нова игра</button></form>
+  {% endif %}
+
+  <div class="log">
+    {% for line in game.log %}<p>{{ line }}</p>{% endfor %}
+  </div>
+{% endif %}
+</body>
+</html>
