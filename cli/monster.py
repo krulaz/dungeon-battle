@@ -29,5 +29,5 @@ class Monster(Character):
             ("Тъмен рицар", 80, 12),
             ("Дракон", 120, 16),
         ]
-        name, hp, power = monsters[min(level, len(monsters) - 1)]
+        name, hp, power = monsters[level]
         return Monster(name, hp, power)
