@@ -1,4 +1,3 @@
-"""Входна точка на играта "Битка в подземието"."""
 from hero import Hero
 from monster import Monster
 
@@ -6,7 +5,6 @@ TOTAL_LEVELS = 4
 
 
 def fight(hero, monster):
-    """Една битка. Връща True, ако героят е победил."""
     print(f"\n=== Среща те {monster.name}! ===")
     while hero.is_alive() and monster.is_alive():
         print(f"\n{hero}\n{monster}")

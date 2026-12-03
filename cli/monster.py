@@ -1,28 +1,24 @@
-"""Класът Monster - противниците."""
 import random
 from character import Character
 
 
 class Monster(Character):
-    """Чудовище. Всяка 3-та атака е яростна (двойна щета)."""
 
     def __init__(self, name, hp, attack_power):
         super().__init__(name, hp, attack_power)
-        self.__turns = 0   # брояч на ходовете (капсулиран)
+        self.__turns = 0   # брои ходовете
 
-    # --- Полиморфизъм: друга реализация на attack() ---
     def attack(self, target):
         self.__turns += 1
         damage = random.randint(self.attack_power - 2, self.attack_power + 2)
-        if self.__turns % 3 == 0:
+        if self.__turns % 3 == 0:   # Всяка 3-та атака е яростна (двойна щета).
             damage *= 2
             print(f"  🔥 {self.name} е във ярост!")
         target.take_damage(damage)
         return damage
 
     @staticmethod
-    def create(level):
-        """Фабричен метод - създава чудовище според нивото."""
+    def create(level):  # Статичен метод - получава self или cls и се вика директно през класа, без да е нужна инстанция.
         monsters = [
             ("Гоблин", 40, 6),
             ("Орк", 60, 9),
