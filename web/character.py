@@ -3,12 +3,7 @@ from abc import ABC, abstractmethod
 
 
 class Character(ABC):
-    """Общ родителски клас за Hero и Monster.
-
-    Демонстрира:
-      - абстракция (ABC + @abstractmethod)
-      - капсулация (скрит атрибут __hp, достъп през property)
-    """
+    """Общ родителски клас за Hero и Monster.    """
 
     def __init__(self, name, hp, attack_power, emoji="🙂"):
         self.name = name
